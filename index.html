@@ -724,6 +724,29 @@
             }
         }
 
+        /* Protezione finale: tutti i contenuti restano leggibili
+           mentre gli effetti decorativi possono essere animati. */
+        .container,
+        .container * {
+            visibility: visible;
+        }
+
+        .container .reveal,
+        .container .badge,
+        .container .hero-subtitle,
+        .container .contact-grid,
+        .container .section-header,
+        .container .card,
+        .container .skills-tags,
+        .container .lang-card,
+        .container .heading-word,
+        .container .title-line {
+            opacity: 1;
+            transform: none;
+            filter: none;
+            clip-path: none;
+        }
+
         /* Ripristino definitivo della leggibilita':
            gli effetti decorativi non devono mai nascondere i contenuti. */
         .container,
@@ -1278,8 +1301,15 @@
     </script>
     <script src="assets/animations/js/intro.js"></script>
     <script src="assets/animations/js/cursor.js"></script>
+    <script src="assets/animations/js/reveal.js"></script>
     <script src="assets/animations/js/scroll.js"></script>
+    <script src="assets/animations/js/cinematic.js"></script>
+    <script src="assets/animations/js/motion-controller.js"></script>
+    <script src="assets/animations/js/cinematic-site.js"></script>
     <script src="assets/animations/js/galaxy.js"></script>
     <script src="assets/animations/js/portrait-orbit.js"></script>
+    <script src="assets/animations/js/transitions.js"></script>
+    <script src="assets/animations/js/cinematic-scroll.js"></script>
+    <script src="assets/animations/js/scroll-streaks.js"></script>
 </body>
 </html>
