@@ -3,9 +3,8 @@
     const image = photo?.querySelector("img");
     if (!photo || !image) return;
 
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!finePointer.matches || reduceMotion.matches) return;
+    if (reduceMotion.matches) return;
 
     let targetX = 0;
     let targetY = 0;
@@ -112,6 +111,19 @@
         targetX = 0;
         targetY = 0;
     });
+
+    photo.addEventListener("touchmove", (event) => {
+        const touch = event.touches[0];
+        if (!touch) return;
+        const rect = photo.getBoundingClientRect();
+        targetX = (touch.clientX - rect.left) / rect.width - 0.5;
+        targetY = (touch.clientY - rect.top) / rect.height - 0.5;
+    }, { passive: true });
+
+    photo.addEventListener("touchend", () => {
+        targetX = 0;
+        targetY = 0;
+    }, { passive: true });
 
     window.addEventListener("resize", resizeGalaxy, { passive: true });
     resizeGalaxy();

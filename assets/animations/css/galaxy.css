@@ -62,4 +62,12 @@
     .galaxy-title {
         min-height: 55vh;
     }
+    .galaxy-title h2 {
+        font-size: clamp(2.4rem, 13vw, 4.2rem);
+    }
+    .galaxy-title p {
+        bottom: 12%;
+        font-size: 0.95rem;
+        line-width: normal;
+    }
 }
