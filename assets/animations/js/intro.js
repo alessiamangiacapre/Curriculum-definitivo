@@ -82,6 +82,14 @@ function startVortex() {
 }
 
 window.addEventListener("resize", resizeVortex, { passive: true });
+window.addEventListener("DOMContentLoaded", () => {
+    if (introElement) {
+        introElement.classList.remove("is-hidden", "is-absorbing");
+        introElement.style.visibility = "visible";
+        introElement.style.opacity = "1";
+    }
+    window.scrollTo(0, 0);
+});
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     let progress = 0;
@@ -97,11 +105,12 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 
 window.addEventListener("load", () => {
-    window.setTimeout(() => startVortex(), 3100);
-    window.setTimeout(() => introElement?.classList.add("is-hidden"), 3800);
+    window.scrollTo(0, 0);
+    window.setTimeout(() => startVortex(), 5200);
+    window.setTimeout(() => introElement?.classList.add("is-hidden"), 6500);
 });
 
 window.setTimeout(() => {
     startVortex();
     window.setTimeout(() => introElement?.classList.add("is-hidden"), 1200);
-}, 4200);
+}, 7500);
