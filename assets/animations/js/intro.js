@@ -27,7 +27,12 @@ if (introElement) {
 }
 window.scrollTo(0, 0);
 
-window.setTimeout(hideIntro, 3500);
+window.setTimeout(hideIntro, 2600);
+window.setTimeout(() => {
+    if (introElement) {
+        introElement.style.setProperty("display", "none", "important");
+    }
+}, 5200);
 
 window.addEventListener("load", () => {
     window.scrollTo(0, 0);
