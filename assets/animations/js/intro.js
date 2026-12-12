@@ -1,15 +1,6 @@
 const introElement = document.getElementById("intro");
 const introCounter = document.getElementById("intro-counter");
 
-window.addEventListener("DOMContentLoaded", () => {
-    if (introElement) {
-        introElement.classList.remove("is-hidden");
-        introElement.style.visibility = "visible";
-        introElement.style.opacity = "1";
-    }
-    window.scrollTo(0, 0);
-});
-
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     let progress = 0;
     const counterTimer = window.setInterval(() => {
@@ -23,7 +14,21 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     }, 150);
 }
 
+function hideIntro() {
+    if (introElement) {
+        introElement.classList.add("is-hidden");
+    }
+}
+
+if (introElement) {
+    introElement.classList.remove("is-hidden");
+    introElement.style.visibility = "visible";
+    introElement.style.opacity = "1";
+}
+window.scrollTo(0, 0);
+
+window.setTimeout(hideIntro, 3500);
+
 window.addEventListener("load", () => {
     window.scrollTo(0, 0);
-    window.setTimeout(() => introElement?.classList.add("is-hidden"), 3500);
 });
