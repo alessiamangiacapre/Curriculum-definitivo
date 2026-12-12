@@ -1,0 +1,164 @@
+/* Creative motion enhancements */
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    background: #10070c;
+    transition: opacity 0.8s cubic-bezier(0.76, 0, 0.24, 1),
+                visibility 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.intro.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.intro-mark {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2.6rem, 8vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    overflow: hidden;
+}
+
+.intro-mark span {
+    display: inline-block;
+    animation: introText 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-progress {
+    position: absolute;
+    bottom: 8%;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.intro-progress::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent-1);
+    transform-origin: left;
+    animation: introLoad 1.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 101;
+}
+
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--accent-1);
+    box-shadow: 0 0 16px var(--accent-1);
+}
+
+.cursor-ring {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    transition: width 0.25s ease, height 0.25s ease,
+                border-color 0.25s ease, background 0.25s ease;
+}
+
+.cursor-ring.is-active {
+    width: 56px;
+    height: 56px;
+    border-color: var(--accent-1);
+    background: rgba(255, 114, 182, 0.08);
+}
+
+.hero-title {
+    max-width: 900px;
+    text-wrap: balance;
+}
+
+.hero-title .title-line {
+    display: block;
+}
+
+.hero-title.reveal {
+    transform: translateY(30px);
+}
+
+.hero-title.reveal.active {
+    animation: titleEnter 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-title.reveal.active .title-line {
+    animation: titleLineEnter 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-title.reveal.active .title-line:last-child {
+    animation-delay: 0.12s;
+}
+
+@keyframes introText {
+    from { transform: translateY(110%) skewY(7deg); opacity: 0; }
+    to { transform: translateY(0) skewY(0); opacity: 1; }
+}
+
+@keyframes introLoad {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes titleEnter {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes titleLineEnter {
+    from { opacity: 0; transform: translateY(0.55em); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px), (hover: none) {
+    .cursor-dot,
+    .cursor-ring,
+    .cursor-glow {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .cursor-dot,
+    .cursor-ring,
+    .cursor-glow,
+    .intro {
+        display: none;
+    }
+}

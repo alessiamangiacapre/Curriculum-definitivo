@@ -1,0 +1,66 @@
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    background: #10070c;
+    transition: opacity 0.85s cubic-bezier(0.76, 0, 0.24, 1),
+                visibility 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.intro.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.intro-mark {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2.6rem, 8vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    overflow: hidden;
+}
+
+.intro-mark span {
+    display: inline-block;
+    animation: introText 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-progress {
+    position: absolute;
+    bottom: 8%;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.intro-progress::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent-1);
+    transform-origin: left;
+    animation: introLoad 1.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-counter {
+    position: absolute;
+    right: 10%;
+    bottom: calc(8% + 1.5rem);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+@keyframes introText {
+    from { transform: translateY(110%) skewY(7deg); opacity: 0; }
+    to { transform: translateY(0) skewY(0); opacity: 1; }
+}
+
+@keyframes introLoad {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
