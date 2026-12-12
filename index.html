@@ -643,8 +643,8 @@
 
         /* Animazione Scroll Reveal */
         .reveal {
-            opacity: 0;
-            transform: translateY(30px);
+            opacity: 1;
+            transform: translateY(0);
             transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -722,6 +722,37 @@
             .cursor-glow {
                 display: none;
             }
+        }
+
+        /* Ripristino definitivo della leggibilita':
+           gli effetti decorativi non devono mai nascondere i contenuti. */
+        .container,
+        .container *,
+        .container *::before,
+        .container *::after {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        .container [style*="opacity"],
+        .container [style*="filter"],
+        .container [style*="clip-path"] {
+            opacity: 1 !important;
+            filter: none !important;
+            clip-path: none !important;
+        }
+
+        .heading-word,
+        .title-line,
+        .hero-title,
+        .section-header h2,
+        .card,
+        .skill-tag,
+        .contact-item,
+        .lang-card {
+            opacity: 1 !important;
+            transform: none !important;
+            visibility: visible !important;
         }
 
         @media (hover: hover) and (pointer: fine) {
@@ -1247,15 +1278,8 @@
     </script>
     <script src="assets/animations/js/intro.js"></script>
     <script src="assets/animations/js/cursor.js"></script>
-    <script src="assets/animations/js/reveal.js"></script>
     <script src="assets/animations/js/scroll.js"></script>
-    <script src="assets/animations/js/cinematic.js"></script>
-    <script src="assets/animations/js/motion-controller.js"></script>
-    <script src="assets/animations/js/cinematic-site.js"></script>
     <script src="assets/animations/js/galaxy.js"></script>
     <script src="assets/animations/js/portrait-orbit.js"></script>
-    <script src="assets/animations/js/transitions.js"></script>
-    <script src="assets/animations/js/cinematic-scroll.js"></script>
-    <script src="assets/animations/js/scroll-streaks.js"></script>
 </body>
 </html>
