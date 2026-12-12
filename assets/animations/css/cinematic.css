@@ -101,7 +101,7 @@
     100% { transform: translate(2px, 0); }
 }
 
-@media (hover: none), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
     .cinematic-spotlight,
     .cinematic-slice,
     .cinematic-vignette {

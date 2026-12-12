@@ -58,9 +58,3 @@
     100% { opacity: 0; transform: scaleY(0.96); }
 }
 
-@media (max-width: 768px), (hover: none), (prefers-reduced-motion: reduce) {
-    .scroll-streak-field,
-    .scroll-distortion {
-        display: none;
-    }
-}

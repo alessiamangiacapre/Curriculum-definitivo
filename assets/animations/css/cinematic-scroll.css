@@ -74,9 +74,3 @@
     100% { transform: translateX(120%); }
 }
 
-@media (max-width: 768px), (hover: none), (prefers-reduced-motion: reduce) {
-    .cinematic-scroll-mask,
-    .cinematic-orbit-line {
-        display: none;
-    }
-}

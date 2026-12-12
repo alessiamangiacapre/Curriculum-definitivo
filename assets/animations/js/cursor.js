@@ -48,3 +48,32 @@ if (finePointer.matches) {
         });
     });
 }
+
+if (!finePointer.matches) {
+    let touchX = window.innerWidth / 2;
+    let touchY = window.innerHeight / 2;
+    let touchRingX = touchX;
+    let touchRingY = touchY;
+
+    window.addEventListener("touchmove", (event) => {
+        const touch = event.touches[0];
+        if (!touch) return;
+        touchX = touch.clientX;
+        touchY = touch.clientY;
+        if (dot) {
+            dot.style.left = `${touchX}px`;
+            dot.style.top = `${touchY}px`;
+        }
+    }, { passive: true });
+
+    const animateTouchCursor = () => {
+        touchRingX += (touchX - touchRingX) * 0.14;
+        touchRingY += (touchY - touchRingY) * 0.14;
+        if (ring) {
+            ring.style.left = `${touchRingX}px`;
+            ring.style.top = `${touchRingY}px`;
+        }
+        requestAnimationFrame(animateTouchCursor);
+    };
+    animateTouchCursor();
+}

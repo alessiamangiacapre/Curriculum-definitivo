@@ -59,21 +59,3 @@
     }
 }
 
-@media (max-width: 768px), (hover: none), (prefers-reduced-motion: reduce) {
-    .js-ready .badge,
-    .js-ready .hero-subtitle,
-    .js-ready .contact-grid,
-    .js-ready .section-header,
-    .js-ready .card,
-    .js-ready .skills-tags,
-    .js-ready .lang-card {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
-    .js-ready .card.motion-tilt,
-    .js-ready .contact-item.motion-tilt {
-        transform: none;
-    }
-}

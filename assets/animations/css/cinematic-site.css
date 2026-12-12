@@ -183,20 +183,3 @@
     100% { transform: translateX(-105%); }
 }
 
-@media (max-width: 768px), (hover: none), (prefers-reduced-motion: reduce) {
-    .cinematic-rail,
-    .cinematic-wipe {
-        display: none;
-    }
-
-    .section-header h2 .heading-word {
-        opacity: 1;
-        transform: none;
-    }
-
-    .timeline .card.motion-visible,
-    .grid-2 .card.motion-visible,
-    .hero-title.cinematic-title.motion-visible .title-line {
-        animation: none;
-    }
-}

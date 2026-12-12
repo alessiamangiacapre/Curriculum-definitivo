@@ -35,10 +35,3 @@
     height: 24px;
 }
 
-@media (max-width: 768px), (hover: none) {
-    .cursor-dot,
-    .cursor-ring,
-    .cursor-glow {
-        display: none;
-    }
-}
