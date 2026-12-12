@@ -14,29 +14,6 @@
     visibility: hidden;
 }
 
-.intro.is-absorbing .intro-mark {
-    animation: nameAbsorb 1.25s cubic-bezier(0.76, 0, 0.24, 1) both;
-}
-
-.intro.is-absorbing .intro-progress,
-.intro.is-absorbing .intro-counter {
-    opacity: 0;
-    transition: opacity 0.35s ease;
-}
-
-.intro-vortex {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    opacity: 0;
-}
-
-.intro.is-absorbing .intro-vortex {
-    opacity: 1;
-}
-
 .intro-mark {
     font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(5rem, 14vw, 11rem);
@@ -88,20 +65,3 @@
     to { transform: scaleX(1); }
 }
 
-@keyframes nameAbsorb {
-    0% {
-        transform: scale(1) rotate(0deg);
-        opacity: 1;
-        filter: blur(0);
-    }
-    45% {
-        transform: scale(0.72) rotate(-8deg);
-        opacity: 0.95;
-        filter: blur(1px);
-    }
-    100% {
-        transform: scale(0.02) rotate(-720deg);
-        opacity: 0;
-        filter: blur(12px);
-    }
-}
