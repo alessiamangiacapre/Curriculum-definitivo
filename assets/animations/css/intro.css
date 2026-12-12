@@ -24,7 +24,7 @@
 
 .intro-mark span {
     display: inline-block;
-    animation: introText 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: introText 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .intro-progress {

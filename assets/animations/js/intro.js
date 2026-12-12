@@ -25,5 +25,5 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 window.addEventListener("load", () => {
     window.scrollTo(0, 0);
-    window.setTimeout(() => introElement?.classList.add("is-hidden"), 4200);
+    window.setTimeout(() => introElement?.classList.add("is-hidden"), 3500);
 });
