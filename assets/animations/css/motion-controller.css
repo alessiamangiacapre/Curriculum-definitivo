@@ -1,0 +1,79 @@
+.js-ready .badge,
+.js-ready .hero-subtitle,
+.js-ready .contact-grid,
+.js-ready .section-header,
+.js-ready .card,
+.js-ready .skills-tags,
+.js-ready .lang-card {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--motion-delay, 0ms);
+}
+
+.js-ready .badge.motion-visible,
+.js-ready .hero-subtitle.motion-visible,
+.js-ready .contact-grid.motion-visible,
+.js-ready .section-header.motion-visible,
+.js-ready .card.motion-visible,
+.js-ready .skills-tags.motion-visible,
+.js-ready .lang-card.motion-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.js-ready .card,
+.js-ready .contact-item {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    transform-style: preserve-3d;
+}
+
+.js-ready .card.motion-tilt,
+.js-ready .contact-item.motion-tilt {
+    transform: perspective(900px)
+               rotateX(var(--tilt-x))
+               rotateY(var(--tilt-y))
+               translateZ(4px);
+}
+
+.cinematic-title.motion-visible .title-line {
+    animation: cinematicNameIn 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cinematic-title.motion-visible .title-line:last-child {
+    animation-delay: 0.16s;
+}
+
+@keyframes cinematicNameIn {
+    0% {
+        opacity: 0;
+        transform: translateY(0.75em) skewY(5deg);
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) skewY(0);
+        filter: blur(0);
+    }
+}
+
+@media (max-width: 768px), (hover: none), (prefers-reduced-motion: reduce) {
+    .js-ready .badge,
+    .js-ready .hero-subtitle,
+    .js-ready .contact-grid,
+    .js-ready .section-header,
+    .js-ready .card,
+    .js-ready .skills-tags,
+    .js-ready .lang-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .js-ready .card.motion-tilt,
+    .js-ready .contact-item.motion-tilt {
+        transform: none;
+    }
+}

@@ -1,0 +1,202 @@
+.cinematic-rail {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    z-index: 95;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(255, 20, 147, 0.15) 20%,
+        var(--accent-1) 50%,
+        rgba(255, 20, 147, 0.15) 80%,
+        transparent
+    );
+    opacity: 0;
+    transform: translateY(-100%);
+}
+
+.cinematic-rail.is-traveling {
+    animation: railTravel 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cinematic-wipe {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    background: linear-gradient(115deg,
+        transparent 0 42%,
+        rgba(255, 20, 147, 0.42) 50%,
+        #09030a 58% 100%);
+    transform: translateX(105%);
+}
+
+.cinematic-wipe.is-active {
+    animation: wipePass 1.05s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+.hero-title.cinematic-title {
+    perspective: 900px;
+}
+
+.hero-title.cinematic-title .title-line {
+    transform-origin: left center;
+    will-change: transform, opacity, filter;
+}
+
+.hero-title.cinematic-title.motion-visible .title-line {
+    animation: heroName 1.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-title.cinematic-title.motion-visible .title-line:last-child {
+    animation-delay: 0.18s;
+}
+
+.section-header h2 {
+    overflow: hidden;
+}
+
+.section-header h2 .heading-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100%) skewY(5deg);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.7s ease;
+}
+
+.section-header.motion-visible h2 .heading-word {
+    opacity: 1;
+    transform: translateY(0) skewY(0);
+}
+
+.section-header.motion-visible h2 .heading-word {
+    transition-delay: calc(var(--word-index) * 70ms);
+}
+
+.timeline .card {
+    transform-origin: left center;
+}
+
+.timeline .card.motion-visible {
+    animation: timelineCardIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.timeline .card:nth-child(odd).motion-visible {
+    animation-delay: 60ms;
+}
+
+.grid-2 .card.motion-visible {
+    animation: gridCardIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.skill-tag {
+    --magnet-x: 0px;
+    --magnet-y: 0px;
+    transform: translate(var(--magnet-x), var(--magnet-y));
+    transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                background 0.3s ease;
+}
+
+.card,
+.contact-item,
+.lang-card {
+    position: relative;
+}
+
+.card::after,
+.contact-item::after,
+.lang-card::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: -1px;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, transparent, var(--accent-1), transparent);
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover::after,
+.contact-item:hover::after,
+.lang-card:hover::after {
+    transform: scaleX(1);
+}
+
+.scroll-float {
+    will-change: transform;
+}
+
+@keyframes heroName {
+    0% {
+        opacity: 0;
+        transform: translateY(0.9em) rotateX(-18deg) skewY(6deg);
+        filter: blur(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0) skewY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes timelineCardIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-34px) scaleX(0.96);
+        filter: blur(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scaleX(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes gridCardIn {
+    0% {
+        opacity: 0;
+        transform: translateY(38px) rotateX(5deg);
+        filter: blur(7px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes railTravel {
+    0% { opacity: 0; transform: translateY(-100%); }
+    35% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(100%); }
+}
+
+@keyframes wipePass {
+    0% { transform: translateX(105%); }
+    48% { transform: translateX(-8%); }
+    100% { transform: translateX(-105%); }
+}
+
+@media (max-width: 768px), (hover: none), (prefers-reduced-motion: reduce) {
+    .cinematic-rail,
+    .cinematic-wipe {
+        display: none;
+    }
+
+    .section-header h2 .heading-word {
+        opacity: 1;
+        transform: none;
+    }
+
+    .timeline .card.motion-visible,
+    .grid-2 .card.motion-visible,
+    .hero-title.cinematic-title.motion-visible .title-line {
+        animation: none;
+    }
+}

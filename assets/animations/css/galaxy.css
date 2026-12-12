@@ -1,0 +1,65 @@
+.galaxy-section {
+    position: relative;
+    min-height: 75vh;
+    margin: 4rem 0 0;
+    overflow: hidden;
+    border-top: 1px solid var(--border-color);
+}
+
+.galaxy-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.galaxy-title {
+    position: relative;
+    z-index: 2;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.galaxy-title h2 {
+    max-width: 800px;
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    color: #fff5f9;
+    text-shadow: 0 0 35px rgba(255, 20, 147, 0.28);
+}
+
+.galaxy-title h2 span {
+    display: block;
+    color: var(--accent-1);
+}
+
+.galaxy-title p {
+    position: absolute;
+    left: 50%;
+    bottom: 18%;
+    transform: translateX(-50%);
+    width: min(720px, 82%);
+    margin: 0;
+    color: #fff5f9;
+    font-family: "Comic Neue", "Comic Sans MS", cursive;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-shadow: 0 0 18px rgba(255, 20, 147, 0.4);
+}
+
+
+@media (max-width: 768px), (hover: none) {
+    .galaxy-section,
+    .galaxy-title {
+        min-height: 55vh;
+    }
+}

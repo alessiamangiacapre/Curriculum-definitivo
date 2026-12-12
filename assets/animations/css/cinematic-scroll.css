@@ -1,0 +1,82 @@
+.cinematic-scroll-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 9996;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        radial-gradient(circle at var(--mask-x, 50%) var(--mask-y, 50%), transparent 0 8%, rgba(9, 3, 10, 0.42) 28%, rgba(9, 3, 10, 0.92) 74%);
+}
+
+.cinematic-scroll-mask.is-active {
+    animation: cinematicMaskPulse 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinematic-orbit-line {
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    left: var(--orbit-x, 50%);
+    top: var(--orbit-y, 50%);
+    z-index: 9995;
+    pointer-events: none;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+    background:
+        radial-gradient(circle, transparent 55%, rgba(255, 255, 255, 0.35) 56%, transparent 57%),
+        conic-gradient(from 90deg, transparent, var(--accent-1), transparent 28%, rgba(255, 255, 255, 0.7), transparent 58%);
+    mask: radial-gradient(circle, transparent 62%, #000 63% 68%, transparent 69%);
+}
+
+.cinematic-orbit-line.is-active {
+    animation: orbitBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinematic-text-shutter {
+    position: relative;
+    overflow: hidden;
+}
+
+.cinematic-text-shutter::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(105deg,
+        transparent 0 35%,
+        rgba(255, 255, 255, 0.28) 50%,
+        var(--accent-1) 52%,
+        transparent 68%);
+    transform: translateX(-120%);
+}
+
+.cinematic-text-shutter.is-flashing::after {
+    animation: textShutter 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cinematicMaskPulse {
+    0% { opacity: 0; transform: scale(1.08); }
+    24% { opacity: 0.95; }
+    70% { opacity: 0.48; }
+    100% { opacity: 0; transform: scale(0.94); }
+}
+
+@keyframes orbitBurst {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(0); }
+    25% { opacity: 0.95; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(2.6) rotate(160deg); }
+}
+
+@keyframes textShutter {
+    0% { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+}
+
+@media (max-width: 768px), (hover: none), (prefers-reduced-motion: reduce) {
+    .cinematic-scroll-mask,
+    .cinematic-orbit-line {
+        display: none;
+    }
+}

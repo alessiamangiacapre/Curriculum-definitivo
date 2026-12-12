@@ -1,0 +1,66 @@
+.scroll-streak-field {
+    position: fixed;
+    inset: 0;
+    z-index: 9994;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.scroll-streak {
+    position: absolute;
+    left: -45%;
+    width: 55%;
+    height: 1px;
+    opacity: 0;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.15),
+        var(--accent-1),
+        rgba(255, 255, 255, 0.75),
+        transparent);
+    box-shadow: 0 0 16px var(--accent-1);
+    filter: blur(0.2px);
+}
+
+.scroll-streak.is-active {
+    animation: scrollStreak 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.scroll-distortion {
+    position: fixed;
+    inset: 0;
+    z-index: 9993;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 12px,
+            rgba(255, 20, 147, 0.035) 13px,
+            transparent 14px
+        );
+}
+
+.scroll-distortion.is-active {
+    animation: distortionPulse 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scrollStreak {
+    0% { opacity: 0; transform: translateX(-20%) scaleX(0.15); }
+    18% { opacity: 0.95; }
+    70% { opacity: 0.55; }
+    100% { opacity: 0; transform: translateX(280%) scaleX(1.5); }
+}
+
+@keyframes distortionPulse {
+    0% { opacity: 0; transform: scaleY(1.08); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: scaleY(0.96); }
+}
+
+@media (max-width: 768px), (hover: none), (prefers-reduced-motion: reduce) {
+    .scroll-streak-field,
+    .scroll-distortion {
+        display: none;
+    }
+}

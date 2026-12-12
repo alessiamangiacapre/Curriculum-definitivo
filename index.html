@@ -4,15 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alessia Mangiacapre | Guía Turística & Administración de Empresas</title>
-    <!-- Font futuristico ed elegante -->
+    <!-- Font elegante e giocoso -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Italiana&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/animations.css">
     <link rel="stylesheet" href="assets/animations/css/intro.css">
     <link rel="stylesheet" href="assets/animations/css/cursor.css">
     <link rel="stylesheet" href="assets/animations/css/reveal.css">
     <link rel="stylesheet" href="assets/animations/css/scroll.css">
+    <link rel="stylesheet" href="assets/animations/css/cinematic.css">
+    <link rel="stylesheet" href="assets/animations/css/motion-controller.css">
+    <link rel="stylesheet" href="assets/animations/css/cinematic-site.css">
+    <link rel="stylesheet" href="assets/animations/css/transitions.css">
+    <link rel="stylesheet" href="assets/animations/css/cinematic-scroll.css">
+    <link rel="stylesheet" href="assets/animations/css/scroll-streaks.css">
+    <link rel="stylesheet" href="assets/animations/css/galaxy.css">
     
     <style>
         :root {
@@ -20,8 +27,8 @@
             --surface-color: rgba(255, 255, 255, 0.03);
             --surface-hover: rgba(255, 255, 255, 0.07);
             --border-color: rgba(255, 255, 255, 0.1);
-            --accent-1: #ff72b6;
-            --accent-2: #c94f99;
+            --accent-1: #ff1493;
+            --accent-2: #d90072;
             --text-main: #fff5f9;
             --text-muted: #b89aa7;
         }
@@ -39,20 +46,20 @@
         }
 
         ::selection {
-            background: rgba(255, 114, 182, 0.28);
+            background: rgba(255, 20, 147, 0.28);
             color: #fff;
         }
 
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Comic Neue', 'Comic Sans MS', 'Trebuchet MS', cursive;
             overflow-x: hidden;
             line-height: 1.6;
         }
 
         h1, h2, h3, .font-display {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Italiana', 'Cormorant Garamond', Georgia, serif;
         }
 
         /* Sfondo Canvas Interattivo stile Active Theory */
@@ -72,7 +79,7 @@
             width: 400px;
             height: 400px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 114, 182, 0.16) 0%, rgba(201, 79, 153, 0.06) 40%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 20, 147, 0.16) 0%, rgba(217, 0, 114, 0.06) 40%, transparent 70%);
             transform: translate(-50%, -50%);
             pointer-events: none;
             z-index: 0;
@@ -108,7 +115,7 @@
             width: 56px;
             height: 56px;
             border-color: var(--accent-1);
-            background: rgba(255, 114, 182, 0.08);
+            background: rgba(255, 20, 147, 0.08);
         }
 
         .intro {
@@ -128,10 +135,10 @@
         }
 
         .intro-mark {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2.6rem, 8vw, 6rem);
-            font-weight: 700;
-            letter-spacing: -0.07em;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(5rem, 14vw, 11rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
             overflow: hidden;
         }
 
@@ -197,7 +204,7 @@
         }
 
         .logo {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Cormorant Garamond', Georgia, serif;
             font-weight: 700;
             font-size: 1.2rem;
             letter-spacing: 2px;
@@ -264,26 +271,148 @@
         .badge {
             display: inline-block;
             padding: 0.4rem 1rem;
-            border: 1px solid rgba(255, 114, 182, 0.34);
+            border: 1px solid rgba(255, 20, 147, 0.34);
             border-radius: 50px;
             font-size: 0.8rem;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--accent-1);
             margin-bottom: 1.5rem;
-            background: rgba(255, 114, 182, 0.07);
+            background: rgba(255, 20, 147, 0.07);
             width: fit-content;
         }
 
         h1.hero-title {
-            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-size: clamp(3.8rem, 8.5vw, 7rem);
             font-weight: 700;
             line-height: 1.05;
             letter-spacing: -2px;
             margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #ffffff 0%, #a5a5c0 100%);
+            background: linear-gradient(135deg, #fff5f9 0%, #b89aa7 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+
+        .hero-heading-row {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.5rem, 2vw, 1.75rem);
+            margin-bottom: 1.5rem;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        .hero-heading-row .hero-title {
+            margin-bottom: 0;
+        }
+
+        .hero-photo {
+            width: clamp(220px, 27vw, 330px);
+            aspect-ratio: 1;
+            flex: 0 0 auto;
+            margin-left: clamp(1.5rem, 5vw, 5rem);
+            margin-right: 0;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            isolation: isolate;
+            border: 4px solid rgba(255, 255, 255, 0.96);
+            box-shadow:
+                0 0 22px 6px rgba(255, 255, 255, 0.16),
+                0 0 42px 10px rgba(255, 20, 147, 0.36),
+                0 28px 70px rgba(0, 0, 0, 0.42);
+            transform: perspective(900px) rotateY(-3deg) translateX(var(--photo-x, 0));
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.25s ease;
+        }
+
+        .hero-portrait-galaxy {
+            position: relative;
+            width: clamp(280px, 34vw, 410px);
+            aspect-ratio: 1;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            margin-left: clamp(1.5rem, 5vw, 5rem);
+            isolation: isolate;
+        }
+
+        .hero-portrait-galaxy .hero-photo {
+            margin: 0;
+            width: clamp(220px, 27vw, 330px);
+        }
+
+        .portrait-galaxy-canvas {
+            position: absolute;
+            inset: -16%;
+            width: 132%;
+            height: 132%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-portrait-galaxy::before,
+        .hero-portrait-galaxy::after {
+            content: none;
+        }
+
+        .hero-portrait-galaxy::before {
+            background:
+                conic-gradient(from 25deg,
+                    transparent 0 8%,
+                    rgba(255, 255, 255, 0.14) 12%,
+                    transparent 18%,
+                    rgba(255, 20, 147, 0.28) 25%,
+                    transparent 34%,
+                    rgba(255, 255, 255, 0.16) 46%,
+                    transparent 54%,
+                    rgba(255, 20, 147, 0.24) 66%,
+                    transparent 74%);
+            filter: blur(1.5px);
+            mask: radial-gradient(circle, transparent 0 47%, #000 48% 69%, transparent 70%);
+            animation: galaxyAuraSpin 18s linear infinite;
+        }
+
+        .hero-portrait-galaxy::after {
+            width: 108%;
+            height: 108%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow:
+                inset 0 0 28px rgba(255, 20, 147, 0.22),
+                0 0 38px rgba(255, 255, 255, 0.12),
+                0 0 55px rgba(255, 20, 147, 0.16);
+            animation: galaxyAuraSpinReverse 24s linear infinite;
+        }
+
+        @keyframes galaxyAuraSpin {
+            to { transform: rotate(360deg) scale(1.03); }
+        }
+
+        @keyframes galaxyAuraSpinReverse {
+            to { transform: rotate(-360deg); }
+        }
+
+        .hero-photo::before,
+        .hero-photo::after {
+            content: none;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: 50% 24%;
+            transform: scale(1.78);
+            filter: saturate(1.08) contrast(1.05);
+        }
+
+        @keyframes photoOrbit {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes photoOrbitReverse {
+            to { transform: rotate(-360deg); }
         }
 
         .hero-subtitle {
@@ -386,9 +515,9 @@
 
         .card:hover {
             transform: translateX(8px);
-            border-color: rgba(255, 114, 182, 0.45);
+            border-color: rgba(255, 20, 147, 0.45);
             background: var(--surface-hover);
-            box-shadow: 0 10px 30px -10px rgba(255, 114, 182, 0.18);
+            box-shadow: 0 10px 30px -10px rgba(255, 20, 147, 0.18);
         }
 
         .timeline .card::before {
@@ -426,13 +555,13 @@
         }
 
         .card-date {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Italiana', 'Cormorant Garamond', Georgia, serif;
             font-size: 0.85rem;
             color: var(--accent-1);
-            background: rgba(255, 114, 182, 0.10);
+            background: rgba(255, 20, 147, 0.10);
             padding: 0.25rem 0.75rem;
             border-radius: 20px;
-            border: 1px solid rgba(255, 114, 182, 0.24);
+            border: 1px solid rgba(255, 20, 147, 0.24);
         }
 
         .card-subtitle {
@@ -489,9 +618,9 @@
 
         .skill-tag:hover {
             border-color: var(--accent-1);
-            background: rgba(255, 114, 182, 0.12);
+            background: rgba(255, 20, 147, 0.12);
             transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(255, 114, 182, 0.18);
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.18);
         }
 
         .lang-card {
@@ -509,7 +638,7 @@
         .lang-level {
             color: var(--accent-1);
             font-size: 0.9rem;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Cormorant Garamond', Georgia, serif;
         }
 
         /* Animazione Scroll Reveal */
@@ -558,6 +687,29 @@
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
+            }
+            .hero-heading-row {
+                align-items: flex-start;
+                gap: 0.5rem;
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            .hero-photo {
+                width: clamp(145px, 38vw, 210px);
+                margin-left: 0.5rem;
+                outline-width: 5px;
+                outline-offset: 4px;
+                box-shadow:
+                    0 0 0 8px rgba(217, 0, 114, 0.12),
+                    0 0 24px 8px rgba(255, 20, 147, 0.28),
+                    0 18px 45px rgba(0, 0, 0, 0.38);
+            }
+            .hero-portrait-galaxy {
+                width: clamp(210px, 48vw, 260px);
+                margin-left: 0.25rem;
+            }
+            h1.hero-title {
+                font-size: clamp(2.35rem, 11vw, 3.6rem);
             }
             .timeline {
                 padding-left: 1.2rem;
@@ -629,10 +781,18 @@
         <!-- HERO & CONTACTO -->
         <header class="hero" id="perfil">
             <div class="badge reveal">Guía Turística • Administración de Empresas • Eventos</div>
-            <h1 class="hero-title reveal" aria-label="Alessia Mangiacapre">
-                <span class="title-line">Alessia</span>
-                <span class="title-line">Mangiacapre</span>
-            </h1>
+            <div class="hero-heading-row reveal">
+                <h1 class="hero-title" aria-label="Alessia Mangiacapre">
+                    <span class="title-line">Alessia</span>
+                    <span class="title-line">Mangiacapre</span>
+                </h1>
+                <div class="hero-portrait-galaxy">
+                    <canvas class="portrait-galaxy-canvas" aria-hidden="true"></canvas>
+                    <figure class="hero-photo">
+                        <img src="assets/images/alessia.png" alt="Alessia Mangiacapre">
+                    </figure>
+                </div>
+            </div>
             <p class="hero-subtitle reveal">
                 Graduada en Administración de Empresas y <strong>Guía Turística</strong>, con experiencia en los sectores de la hospitalidad, organización de eventos y relaciones públicas. He desarrollado habilidades en la atención de clientes, el apoyo administrativo y el desarrollo de estrategias de marketing. Enfocado en el logro de objetivos, con fuertes habilidades organizativas y comunicativas, trabajando efectivamente en contextos dinámicos y multiculturales.
             </p>
@@ -953,6 +1113,14 @@
     </div>
 
     <!-- FOOTER & PRIVACY -->
+    <section class="galaxy-section" id="galaxy" aria-label="Galassia finale">
+        <canvas class="galaxy-canvas" aria-hidden="true"></canvas>
+        <div class="galaxy-title">
+            <h2>Contáctame</h2>
+            <p>Motivada, con iniciativa y ganas de crecer.</p>
+        </div>
+    </section>
+
     <footer>
         <div class="container">
             <p class="privacy-note">
@@ -965,9 +1133,6 @@
     <!-- SCRIPT PER ANIMAZIONI INTERATTIVE STILE ACTIVE THEORY -->
     <script>
         const intro = document.getElementById('intro');
-        window.addEventListener('load', () => {
-            window.setTimeout(() => intro.classList.add('is-hidden'), 1250);
-        });
 
         // 1. Cursore luminoso che segue il mouse
         const cursorGlow = document.getElementById('cursor-glow');
@@ -1025,7 +1190,7 @@
             draw() {
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255, 114, 182, 0.55)';
+                ctx.fillStyle = 'rgba(255, 20, 147, 0.55)';
                 ctx.fill();
             }
         }
@@ -1058,7 +1223,7 @@
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);
                         const opacity = (1 - dist / 130) * 0.22;
-                        ctx.strokeStyle = `rgba(255, 114, 182, ${opacity})`;
+                        ctx.strokeStyle = `rgba(255, 20, 147, ${opacity})`;
                         ctx.lineWidth = 0.8;
                         ctx.stroke();
                     }
@@ -1084,6 +1249,13 @@
     <script src="assets/animations/js/cursor.js"></script>
     <script src="assets/animations/js/reveal.js"></script>
     <script src="assets/animations/js/scroll.js"></script>
-    <script src="assets/animations.js"></script>
+    <script src="assets/animations/js/cinematic.js"></script>
+    <script src="assets/animations/js/motion-controller.js"></script>
+    <script src="assets/animations/js/cinematic-site.js"></script>
+    <script src="assets/animations/js/galaxy.js"></script>
+    <script src="assets/animations/js/portrait-orbit.js"></script>
+    <script src="assets/animations/js/transitions.js"></script>
+    <script src="assets/animations/js/cinematic-scroll.js"></script>
+    <script src="assets/animations/js/scroll-streaks.js"></script>
 </body>
 </html>

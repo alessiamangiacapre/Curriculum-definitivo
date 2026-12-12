@@ -11,9 +11,13 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         if (progress >= 100) {
             window.clearInterval(counterTimer);
         }
-    }, 90);
+    }, 150);
 }
 
 window.addEventListener("load", () => {
-    window.setTimeout(() => introElement?.classList.add("is-hidden"), 1250);
+    window.setTimeout(() => introElement?.classList.add("is-hidden"), 3500);
 });
+
+window.setTimeout(() => {
+    introElement?.classList.add("is-hidden");
+}, 4200);

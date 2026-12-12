@@ -10,6 +10,12 @@ document.querySelectorAll(".reveal").forEach((element) => {
     revealObserver.observe(element);
 });
 
+window.setTimeout(() => {
+    document.querySelectorAll(".reveal").forEach((element) => {
+        element.classList.add("active");
+    });
+}, 1800);
+
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
