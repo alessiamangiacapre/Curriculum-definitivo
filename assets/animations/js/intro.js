@@ -1,6 +1,21 @@
 const introElement = document.getElementById("intro");
 const introCounter = document.getElementById("intro-counter");
 
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+function keepIntroAtTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+}
+
+keepIntroAtTop();
+window.addEventListener("DOMContentLoaded", keepIntroAtTop);
+window.addEventListener("load", keepIntroAtTop);
+window.setTimeout(keepIntroAtTop, 100);
+window.setTimeout(keepIntroAtTop, 700);
+window.setTimeout(keepIntroAtTop, 1500);
+
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     let progress = 0;
     const counterTimer = window.setInterval(() => {
@@ -27,12 +42,12 @@ if (introElement) {
 }
 window.scrollTo(0, 0);
 
-window.setTimeout(hideIntro, 2600);
+window.setTimeout(hideIntro, 6000);
 window.setTimeout(() => {
     if (introElement) {
         introElement.style.setProperty("display", "none", "important");
     }
-}, 5200);
+}, 7200);
 
 window.addEventListener("load", () => {
     window.scrollTo(0, 0);

@@ -8,7 +8,7 @@
     transition: opacity 1.1s cubic-bezier(0.76, 0, 0.24, 1),
                 visibility 1.1s cubic-bezier(0.76, 0, 0.24, 1);
     pointer-events: auto;
-    animation: introSafetyHide 5s linear forwards;
+    animation: introSafetyHide 7s linear forwards;
 }
 
 .intro.is-hidden {
@@ -18,7 +18,7 @@
 }
 
 @keyframes introSafetyHide {
-    0%, 72% {
+    0%, 68% {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
